@@ -5,9 +5,9 @@ draft: false
 categories:
   - Méthode
 tags:
-  - ia
-  - llm
-  - notebooklm
+  - "IA"
+  - "LLM"
+  - "NotebookLM"
   - apprentissage
 summary: "Comment j'utilise Claude et NotebookLM pour me former sur la finance et la crypto, quels dangers j'y vois, et les règles que je me donne pour apprendre vraiment."
 ShowToc: true

@@ -5,10 +5,10 @@ draft: false
 categories:
   - Méthode
 tags:
-  - systeme-de-veille
-  - inoreader
-  - obsidian
-  - suisse
+  - "système de veille"
+  - "Inoreader"
+  - "Obsidian"
+  - "Suisse"
 summary: "Les sources que je suis pour surveiller les actifs numériques et l'investissement grand public, pourquoi je les ai choisies, et comment je trie et classe ce que je trouve."
 ShowToc: true
 ---

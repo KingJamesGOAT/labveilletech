@@ -1,0 +1,27 @@
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+<div id="searchbox" class="searchbox">
+  <input id="searchInput" disabled placeholder="{{ .Params.placeholder | default "Rechercher" }}" aria-label="Rechercher dans les articles" type="search" autocomplete="off" maxlength="64">
+  <ul id="searchResults" class="searchResults" aria-label="Résultats de la recherche"></ul>
+</div>
+<p class="search-hint">La recherche porte sur les titres, les résumés, les catégories, les tags et le texte des articles. Flèches haut et bas pour naviguer, Échap pour effacer.</p>
+<div class="search-suggest">
+  <span class="taxo-label">Essayer :</span>
+  {{- range first 8 (where site.Taxonomies.tags.ByCount "Page.LinkTitle" "ne" "article") }}
+  <button type="button" class="chip" data-q="{{ .Page.LinkTitle }}">{{ .Page.LinkTitle }}</button>
+  {{- end }}
+</div>
+<p class="search-hint">Tu cherches par thème ? <a href="{{ "explorer/" | relLangURL }}">Filtre les articles par catégories et tags</a>.</p>
+<script>
+document.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => {
+  const i = document.getElementById('searchInput');
+  i.value = b.dataset.q;
+  i.dispatchEvent(new Event('input'));
+  i.focus();
+}));
+</script>
+{{- end }}

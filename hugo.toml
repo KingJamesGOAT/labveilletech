@@ -4,6 +4,8 @@ defaultContentLanguage = "fr"
 title = "Veille : actifs numériques et investissement"
 theme = "PaperMod"
 enableRobotsTXT = true
+capitalizeListTitles = false
+removePathAccents = true
 
 [pagination]
   pagerSize = 10
@@ -60,3 +62,12 @@ enableRobotsTXT = true
     name = "À propos"
     url = "/a-propos/"
     weight = 50
+  [[menu.main]]
+    identifier = "explorer"
+    name = "Filtrer"
+    url = "/explorer/"
+    weight = 35
+
+[params.search]
+  fields = ["title", "tags", "categories", "summary", "content"]
+  limit = 20

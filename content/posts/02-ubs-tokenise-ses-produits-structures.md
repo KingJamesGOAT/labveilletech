@@ -5,14 +5,14 @@ draft: false
 categories:
   - Crypto en banque
 tags:
-  - ubs
-  - chainlink
+  - "UBS"
+  - "Chainlink"
   - tokenisation
   - blockchain
   - banque
-  - suisse
+  - "Suisse"
   - article
-  - plus-tard
+  - "plus tard"
 summary: "UBS a exécuté sur Ethereum des étapes clés de la vie d'un produit structuré tokenisé, avec Chainlink. Ce que ce signal d'une entreprise phare dit de mon domaine, et ce qu'il ne permet pas d'affirmer."
 ShowToc: true
 ---

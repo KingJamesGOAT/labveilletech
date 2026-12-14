@@ -5,10 +5,10 @@ draft: false
 categories:
   - IA et investissement
 tags:
-  - sofi
-  - ia
+  - "SoFi"
+  - "IA"
   - fintech
-  - usa
+  - "États-Unis"
   - article
   - maintenant
 summary: "La fintech américaine SoFi a lancé un coach IA construit avec des planificateurs financiers. Ce que ce signal apprend à quelqu'un qui veut créer un coach IA pour aider les jeunes à investir."

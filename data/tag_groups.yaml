@@ -1,0 +1,16 @@
+- name: Pays
+  tags: [Suisse, États-Unis]
+- name: Entreprise
+  tags: [UBS, SoFi, PostFinance, Chainlink]
+- name: Acteur
+  tags: [banque, fintech, régulateur]
+- name: Technologie
+  tags: [blockchain, tokenisation, stablecoin, IA, LLM]
+- name: Outil
+  tags: [Inoreader, Obsidian, NotebookLM]
+- name: Thème
+  tags: [système de veille, apprentissage]
+- name: Horizon
+  tags: [maintenant, plus tard]
+- name: Format
+  tags: [article]

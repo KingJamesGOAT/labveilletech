@@ -6,13 +6,13 @@ categories:
   - Régulation
 tags:
   - stablecoin
-  - suisse
+  - "Suisse"
   - banque
-  - regulateur
-  - ubs
-  - postfinance
+  - "régulateur"
+  - "UBS"
+  - "PostFinance"
   - article
-  - plus-tard
+  - "plus tard"
 summary: "Neuf grands acteurs suisses testent un stablecoin en francs, pendant que la Confédération prépare la loi. Un signal où banques, infrastructure et État avancent ensemble."
 ShowToc: true
 ---

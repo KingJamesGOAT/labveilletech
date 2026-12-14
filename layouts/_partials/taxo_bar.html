@@ -1,0 +1,37 @@
+{{- $cur := .current }}
+{{- $xp := .explorer | default false }}
+{{- $onCats := and (eq $cur.Kind "taxonomy") (eq $cur.Data.Plural "categories") }}
+{{- $onTags := and (eq $cur.Kind "taxonomy") (eq $cur.Data.Plural "tags") }}
+<nav class="taxo-bar" aria-label="Catégories et tags">
+  <div class="taxo-row">
+    <span class="taxo-label">Catégories</span>
+    {{- if not $xp }}<a class="chip{{ if $onCats }} is-on{{ end }}" href="{{ "categories/" | relLangURL }}">Toutes</a>{{ end }}
+    {{- range site.Taxonomies.categories.Alphabetical }}{{ partial "taxo_chip.html" (dict "p" .Page "n" .Count "type" "cat" "cur" $cur "xp" $xp) }}{{ end }}
+  </div>
+  <div class="taxo-tags">
+    <div class="taxo-row">
+      <span class="taxo-label">Tags</span>
+      {{- if not $xp }}<a class="chip{{ if $onTags }} is-on{{ end }}" href="{{ "tags/" | relLangURL }}">Tous</a>{{ end }}
+    </div>
+    {{- $all := site.Taxonomies.tags.Alphabetical }}
+    {{- $seen := slice }}
+    {{- range $g := hugo.Data.tag_groups }}
+      {{- $items := slice }}
+      {{- range $all }}{{ if in $g.tags .Page.LinkTitle }}{{ $items = $items | append . }}{{ end }}{{ end }}
+      {{- with $items }}
+    <div class="taxo-row">
+      <span class="taxo-sub">{{ $g.name }}</span>
+      {{- range . }}{{ $seen = $seen | append .Page.LinkTitle }}{{ partial "taxo_chip.html" (dict "p" .Page "n" .Count "type" "tag" "cur" $cur "xp" $xp) }}{{ end }}
+    </div>
+      {{- end }}
+    {{- end }}
+    {{- $rest := slice }}
+    {{- range $all }}{{ if not (in $seen .Page.LinkTitle) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+    {{- with $rest }}
+    <div class="taxo-row">
+      <span class="taxo-sub">Autres</span>
+      {{- range . }}{{ partial "taxo_chip.html" (dict "p" .Page "n" .Count "type" "tag" "cur" $cur "xp" $xp) }}{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</nav>
