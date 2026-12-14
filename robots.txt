@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://kingjamesgoat.github.io/labveilletech/sitemap.xml
