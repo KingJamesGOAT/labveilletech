@@ -23,6 +23,8 @@ Mes cinq sous-domaines :
 
 ## Ce qui me lie à ce domaine : mon ikigai
 
+![Mon ikigai : ce que j'aime, ce en quoi je suis doué, ce dont le monde a besoin et ce pour quoi on peut me payer](ikigai.svg)
+
 | Cercle | Pour moi |
 | :--- | :--- |
 | Ce que j'aime | La finance et la crypto, coder des bots de trading, le design, la gamification |
@@ -36,18 +38,18 @@ Tout est parti d'un projet personnel, Crypto Trade Hub, où j'ai codé des bots 
 
 ## Comment j'organise ma veille : les taxonomies
 
-Chaque article reçoit **une seule catégorie** et **plusieurs tags**.
+Chaque article reçoit **une seule catégorie** et **plusieurs tags**. Ces taxonomies sont les mêmes que dans mes notes de veille ; elles servent à retrouver un signal et à relier des signaux entre eux.
 
-- **Les catégories** sont exclusives : ce sont mes cinq sous-domaines. Elles rangent chaque signal dans un seul « chapitre », pour voir d'un coup d'œil quels sujets je couvre bien et lesquels je néglige.
-- **Les tags** sont ouverts : ils relient des articles de catégories différentes. Ils décrivent l'acteur (banque, fintech, régulateur), le pays (Suisse, UE, États-Unis), l'entreprise (UBS, PostFinance…), la technologie (blockchain, IA, stablecoin), l'horizon (maintenant ou plus tard) et le format (article, étude, podcast).
+- **Les catégories** sont exclusives. Les articles d'analyse de signaux sont rangés dans l'un de mes cinq sous-domaines ; les articles sur ma façon de travailler (mon système de veille, l'apprentissage avec l'IA) sont dans la catégorie « Méthode ». Les catégories montrent d'un coup d'œil les sujets que je couvre bien et ceux que je néglige.
+- **Les tags** sont ouverts : ils relient des articles de catégories différentes. Ils décrivent l'acteur (banque, fintech, régulateur), le pays (Suisse, UE, États-Unis), l'entreprise (UBS, SoFi…), la technologie (blockchain, IA, stablecoin), l'horizon (maintenant ou plus tard) et le format (article, étude, podcast).
 
-Par exemple, un signal sur la tokenisation chez UBS est dans la catégorie « Crypto en banque », avec les tags ubs, suisse et tokenisation. Le tag « suisse » permet ensuite de retrouver tous les signaux suisses, quelle que soit leur catégorie.
+Par exemple, l'article sur UBS est dans la catégorie « Crypto en banque », avec les tags ubs, suisse et tokenisation. Le tag « suisse » permet ensuite de retrouver tous les signaux suisses, quelle que soit leur catégorie, et le tag « plus-tard » rassemble les signaux dont l'utilité viendra dans quelques années.
 
 ## Comment j'ai fait ce site : le choix de Hugo
 
 Ce site est généré avec **Hugo**, un générateur de site statique (SSG) écrit en Go. Hugo transforme mes articles en Markdown en simples fichiers HTML, CSS et JavaScript. **GitHub Actions** génère le site à chaque modification, et **GitHub Pages** l'héberge gratuitement.
 
-**Frugalité :** un site statique n'a besoin ni de base de données, ni de serveur applicatif. Il consomme peu de ressources, se charge vite et offre peu de failles de sécurité. J'ai choisi le thème **PaperMod** pour la même raison : il n'a aucune dépendance JavaScript à compiler (ni Node.js, ni webpack), et son design sobre met le texte en avant, ce qui convient à un sujet comme la finance, où la clarté inspire confiance.
+**Frugalité :** un site statique n'a besoin ni de base de données, ni de serveur applicatif. Il consomme peu de ressources, se charge vite et offre peu de failles de sécurité. J'ai choisi le thème **PaperMod** pour la même raison, après l'avoir comparé à Blowfish et Congo avec les critères du cours (communauté, dépendances, design, quantité de code, dernières mises à jour) : il n'a aucune dépendance JavaScript à compiler (ni Node.js, ni webpack), il est très suivi et encore maintenu, et son design sobre met le texte en avant, ce qui convient à un sujet comme la finance, où la clarté inspire confiance.
 
 **Longévité :** mes articles sont de simples fichiers Markdown, lisibles sans aucun outil, et le site généré est du HTML que n'importe quel navigateur pourra afficher dans vingt ans. Tout est versionné avec Git.
 
