@@ -17,7 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true  # Récupère le thème PaperMod
           fetch-depth: 0    # Historique complet pour .GitInfo et .Lastmod
 
       - name: Setup Hugo
