@@ -62,11 +62,6 @@ removePathAccents = true
     name = "À propos"
     url = "/a-propos/"
     weight = 50
-  [[menu.main]]
-    identifier = "explorer"
-    name = "Filtrer"
-    url = "/explorer/"
-    weight = 35
 
 [params.search]
   fields = ["title", "tags", "categories", "summary", "content"]

@@ -1,0 +1,6 @@
+{{- $p := .p }}
+{{- $val := $p.LinkTitle | urlize }}
+{{- $label := cond .isTag (printf "#%s" $p.LinkTitle) $p.LinkTitle }}
+{{- $on := eq $val .pre }}
+<a class="chip{{ if $on }} is-on{{ end }}" href="{{ $p.RelPermalink }}" data-val="{{ $val }}" data-label="{{ $label }}" role="button" aria-pressed="{{ $on }}">{{ $label }} <span class="chip-n">{{ .n }}</span></a>
+{{- /* fin */ -}}

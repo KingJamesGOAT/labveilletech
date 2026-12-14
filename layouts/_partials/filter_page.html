@@ -1,0 +1,117 @@
+{{- /* Page Catégories ou Tags : boutons de filtre en haut, articles en dessous.
+       Plusieurs choix possibles : un article s'affiche s'il a au moins un des choix. */ -}}
+{{- $tax := .tax }}
+{{- $pre := .pre }}
+{{- $isTag := eq $tax "tags" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $base := printf "%s/" $tax | relLangURL }}
+<div class="taxo-filter" data-key="{{ cond $isTag "tag" "cat" }}" data-base="{{ $base }}" data-pre="{{ $pre }}">
+  <nav class="taxo-bar" aria-label="{{ cond $isTag "Filtrer par tags" "Filtrer par catégories" }}">
+    <div class="taxo-row">
+      <span class="taxo-label">{{ cond $isTag "Tags" "Catégories" }}</span>
+      <a class="chip{{ if not $pre }} is-on{{ end }}" href="{{ $base }}" data-all>{{ cond $isTag "Tous" "Toutes" }}</a>
+      {{- if not $isTag }}
+      {{- range site.Taxonomies.categories.Alphabetical }}{{ partial "filter_chip.html" (dict "p" .Page "n" .Count "isTag" false "pre" $pre) }}{{ end }}
+      {{- end }}
+    </div>
+    {{- if $isTag }}
+    {{- $all := site.Taxonomies.tags.Alphabetical }}
+    {{- $seen := slice }}
+    {{- range $g := hugo.Data.tag_groups }}
+      {{- $items := slice }}
+      {{- range $all }}{{ if in $g.tags .Page.LinkTitle }}{{ $items = $items | append . }}{{ end }}{{ end }}
+      {{- with $items }}
+    <div class="taxo-row">
+      <span class="taxo-sub">{{ $g.name }}</span>
+      {{- range . }}{{ $seen = $seen | append .Page.LinkTitle }}{{ partial "filter_chip.html" (dict "p" .Page "n" .Count "isTag" true "pre" $pre) }}{{ end }}
+    </div>
+      {{- end }}
+    {{- end }}
+    {{- $rest := slice }}
+    {{- range $all }}{{ if not (in $seen .Page.LinkTitle) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+    {{- with $rest }}
+    <div class="taxo-row">
+      <span class="taxo-sub">Autres</span>
+      {{- range . }}{{ partial "filter_chip.html" (dict "p" .Page "n" .Count "isTag" true "pre" $pre) }}{{ end }}
+    </div>
+    {{- end }}
+    {{- end }}
+  </nav>
+
+  <p class="filter-status" aria-live="polite">{{ len $posts }} articles</p>
+
+  <div class="filter-list">
+    {{- range $posts }}
+    {{- $vals := slice }}
+    {{- range .GetTerms $tax }}{{ $vals = $vals | append (.LinkTitle | urlize) }}{{ end }}
+    <article class="post-entry" data-vals="{{ delimit $vals " " }}"{{ if and $pre (not (in $vals $pre)) }} hidden{{ end }}>
+      <header class="entry-header">
+        <h2 class="entry-hint-parent">{{ .Title }}</h2>
+      </header>
+      <div class="entry-content">
+        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+      </div>
+      <footer class="entry-footer">
+        {{- partial "post_meta.html" . -}}
+      </footer>
+      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+    </article>
+    {{- end }}
+  </div>
+  <p class="filter-empty" hidden>Aucun article pour ce choix.</p>
+</div>
+<script>
+(() => {
+  const root = document.querySelector('.taxo-filter');
+  if (!root) return;
+  const key = root.dataset.key;
+  const sel = new Set();
+  const q = new URLSearchParams(location.search);
+  (q.get(key) || '').split(',').filter(Boolean).forEach((v) => sel.add(v));
+  if (!sel.size && root.dataset.pre) sel.add(root.dataset.pre);
+  const chips = [...root.querySelectorAll('.chip[data-val]')];
+  const all = root.querySelector('[data-all]');
+  const cards = [...root.querySelectorAll('.filter-list .post-entry')];
+  const status = root.querySelector('.filter-status');
+  const empty = root.querySelector('.filter-empty');
+
+  const apply = (save) => {
+    chips.forEach((c) => {
+      const on = sel.has(c.dataset.val);
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on);
+    });
+    all.classList.toggle('is-on', !sel.size);
+    let n = 0;
+    cards.forEach((c) => {
+      const vals = c.dataset.vals.split(' ').filter(Boolean);
+      c.hidden = sel.size > 0 && !vals.some((v) => sel.has(v));
+      if (!c.hidden) n++;
+    });
+    const names = chips.filter((c) => sel.has(c.dataset.val)).map((c) => c.dataset.label);
+    status.textContent = sel.size
+      ? `${n} article${n > 1 ? 's' : ''} sur ${cards.length} · ${names.join(', ')}`
+      : `${cards.length} articles`;
+    empty.hidden = n > 0;
+    if (save) {
+      const list = [...sel].map(encodeURIComponent).join(',');
+      history.replaceState(null, '', root.dataset.base + (list ? `?${key}=${list}` : ''));
+    }
+  };
+
+  root.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip[data-val]');
+    if (chip) {
+      e.preventDefault();
+      sel.has(chip.dataset.val) ? sel.delete(chip.dataset.val) : sel.add(chip.dataset.val);
+      return apply(true);
+    }
+    if (e.target.closest('[data-all]')) {
+      e.preventDefault();
+      sel.clear();
+      apply(true);
+    }
+  });
+  apply(false);
+})();
+</script>

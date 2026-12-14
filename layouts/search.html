@@ -15,7 +15,7 @@
   <button type="button" class="chip" data-q="{{ .Page.LinkTitle }}">{{ .Page.LinkTitle }}</button>
   {{- end }}
 </div>
-<p class="search-hint">Tu cherches par thème ? <a href="{{ "explorer/" | relLangURL }}">Filtre les articles par catégories et tags</a>.</p>
+<p class="search-hint">Tu cherches par thème ? Parcours les <a href="{{ "categories/" | relLangURL }}">catégories</a> et les <a href="{{ "tags/" | relLangURL }}">tags</a>.</p>
 <script>
 document.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => {
   const i = document.getElementById('searchInput');

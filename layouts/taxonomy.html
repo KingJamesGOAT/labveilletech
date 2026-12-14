@@ -1,23 +1,8 @@
 {{- define "main" }}
-{{- $isTag := eq .Data.Plural "tags" }}
 <header class="page-header">
   {{- partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
-  <div class="post-description">
-    {{ with .Description }}{{ . }} {{ end }}<a href="{{ "explorer/" | relLangURL }}">Combiner plusieurs catégories et tags</a>
-  </div>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
-{{ partial "taxo_bar.html" (dict "current" .) }}
-<div class="taxo-overview">
-  {{- range .Data.Terms.ByCount }}
-  <section>
-    <h2><a href="{{ .Page.RelPermalink }}">{{ if $isTag }}#{{ end }}{{ .Page.LinkTitle }}</a> <span class="chip-n">{{ .Count }}</span></h2>
-    <ul>
-      {{- range .Pages }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-      {{- end }}
-    </ul>
-  </section>
-  {{- end }}
-</div>
+{{ partial "filter_page.html" (dict "tax" .Data.Plural "pre" "") }}
 {{- end }}

@@ -43,7 +43,7 @@ Chaque article reçoit **une seule catégorie** et **plusieurs tags**. Ces taxon
 - **Les catégories** sont exclusives. Les articles d'analyse de signaux sont rangés dans l'un de mes cinq sous-domaines ; les articles sur ma façon de travailler (mon système de veille, l'apprentissage avec l'IA) sont dans la catégorie « Méthode ». Les catégories montrent d'un coup d'œil les sujets que je couvre bien et ceux que je néglige.
 - **Les tags** sont ouverts : ils relient des articles de catégories différentes. Ils décrivent l'acteur (banque, fintech, régulateur), le pays (Suisse, UE, États-Unis), l'entreprise (UBS, SoFi…), la technologie (blockchain, IA, stablecoin), l'horizon (maintenant ou plus tard) et le format (article, étude, podcast).
 
-Par exemple, l'article sur UBS est dans la catégorie « Crypto en banque », avec les tags UBS, Suisse et tokenisation. Le tag « suisse » permet ensuite de retrouver tous les signaux suisses, quelle que soit leur catégorie, et le tag « plus tard » rassemble les signaux dont l'utilité viendra dans quelques années. La page [Filtrer](../explorer/) permet de combiner plusieurs catégories et tags.
+Par exemple, l'article sur UBS est dans la catégorie « Crypto en banque », avec les tags UBS, Suisse et tokenisation. Le tag « suisse » permet ensuite de retrouver tous les signaux suisses, quelle que soit leur catégorie, et le tag « plus tard » rassemble les signaux dont l'utilité viendra dans quelques années. Sur les pages Catégories et Tags, on peut choisir plusieurs catégories ou tags pour filtrer les articles.
 
 ## Comment j'ai fait ce site : le choix de Hugo
 

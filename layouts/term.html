@@ -1,14 +1,9 @@
 {{- define "main" }}
-{{- $isTag := eq .Data.Plural "tags" }}
-{{- $n := len .Pages }}
+{{- $parent := site.GetPage .Data.Plural }}
 <header class="page-header">
   {{- partial "breadcrumbs.html" . }}
-  <h1>{{ if $isTag }}#{{ end }}{{ .Title }}</h1>
-  <div class="post-description">
-    {{ $n }} {{ cond (eq $n 1) "article" "articles" }} {{ cond $isTag "avec ce tag" "dans cette catégorie" }}.
-    <a href="{{ "explorer/" | relLangURL }}?{{ cond $isTag "tag" "cat" }}={{ .Title | urlize }}">Combiner avec d'autres catégories ou tags</a>
-  </div>
+  <h1>{{ $parent.Title }}</h1>
+  {{- with $parent.Description }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
-{{ partial "taxo_bar.html" (dict "current" .) }}
-{{- range .Pages }}{{ partial "taxo_card.html" . }}{{ end }}
+{{ partial "filter_page.html" (dict "tax" .Data.Plural "pre" (.Title | urlize)) }}
 {{- end }}

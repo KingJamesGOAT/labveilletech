@@ -1,5 +1,0 @@
-{{- $p := .p }}
-{{- $on := and (not .xp) ($p.Eq .cur) }}
-{{- $label := cond (eq .type "tag") (printf "#%s" $p.LinkTitle) $p.LinkTitle }}
-<a class="chip{{ if eq .type "cat" }} chip-cat{{ end }}{{ if $on }} is-on{{ end }}" href="{{ $p.RelPermalink }}" data-type="{{ .type }}" data-val="{{ $p.LinkTitle | urlize }}" data-label="{{ $label }}"{{ if $on }} aria-current="page"{{ end }}{{ if .xp }} role="button" aria-pressed="false"{{ end }}>{{ $label }}{{ with .n }} <span class="chip-n">{{ . }}</span>{{ end }}</a>
-{{- /**/ -}}
