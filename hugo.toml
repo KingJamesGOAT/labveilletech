@@ -1,0 +1,62 @@
+baseURL = "https://kingjamesgoat.github.io/labveilletech/"
+locale = "fr-ch"
+defaultContentLanguage = "fr"
+title = "Veille : actifs numériques et investissement"
+theme = "PaperMod"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  env = "production"
+  description = "Blog de veille technologique de Steve Benjamin (HEIG-VD, COMEM) : crypto et tokenisation dans les banques, et investissement simple, sûr et ludique."
+  author = "Steve Benjamin"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowToc = true
+  DateFormat = "2 January 2006"
+
+  [params.homeInfoParams]
+    Title = "Veille technologique"
+    Content = "Ce blog suit les **actifs numériques** (crypto, blockchain, tokenisation) qui entrent dans les banques, et tout ce qui rend **l'investissement simple, sûr et ludique** pour les 18-40 ans. Laboratoire de veille technologique, HEIG-VD, COMEM."
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/KingJamesGOAT"
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Articles"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "categories"
+    name = "Catégories"
+    url = "/categories/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tags"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    identifier = "search"
+    name = "Recherche"
+    url = "/search/"
+    weight = 40
+  [[menu.main]]
+    identifier = "about"
+    name = "À propos"
+    url = "/a-propos/"
+    weight = 50

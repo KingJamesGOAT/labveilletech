@@ -1,0 +1,54 @@
+---
+title: "À propos"
+summary: "Mon domaine de veille, mon ikigai, mes taxonomies et le choix de Hugo"
+ShowToc: true
+ShowReadingTime: false
+---
+
+Je m'appelle **Steve Benjamin**, étudiant en 3e année du Bachelor en Ingénierie des médias (COMEM) à la HEIG-VD. Ce blog est le livrable du laboratoire de veille technologique de Marc Friederich.
+
+## Mon domaine de veille
+
+**Actifs numériques et investissement grand public.**
+
+Je suis deux mouvements qui se rejoignent : la **crypto, la blockchain et la tokenisation** qui entrent dans la finance traditionnelle (banques, gestion de fortune), et tout ce qui rend **l'investissement simple, sûr et ludique** : l'expérience utilisateur, la gamification et l'intelligence artificielle. Mon industrie : la fintech, la banque et la gestion de fortune, surtout en Suisse.
+
+Mes cinq sous-domaines :
+
+1. **Crypto en banque** : tokenisation, stablecoins, conservation des actifs, ETF crypto.
+2. **Régulation** : FINMA, loi sur les établissements financiers, MiCA en Europe, protection des investisseurs.
+3. **UX et gamification** : onboarding, confiance, gamification éthique (parcours, histoire, personnage, quiz).
+4. **IA et investissement** : coachs IA, robo-advisors, résumés d'actualités.
+5. **Éducation financière** : intérêts composés, investissement régulier, diversification.
+
+## Ce qui me lie à ce domaine : mon ikigai
+
+| Cercle | Pour moi |
+| :--- | :--- |
+| Ce que j'aime | La finance et la crypto, coder des bots de trading, le design, la gamification |
+| Ce en quoi je suis doué | Créer des sites et des applications, l'IA et les prompts, l'analyse technique (RSI, MACD, SMA), expliquer l'investissement |
+| Ce dont le monde a besoin | Vaincre la peur d'investir, savoir par où commencer, commencer tôt grâce aux intérêts composés |
+| Ce pour quoi on peut me payer | Chef de projet fintech, expert crypto et blockchain pour une banque, gamification en gestion de fortune |
+
+**Mon ikigai :** créer des outils d'investissement simples, sûrs et ludiques, avec un coach IA, pour que les 18-40 ans osent investir tôt. Mes valeurs : la confiance, la sécurité et la simplicité. Ma limite : pas de trading qui ressemble à un jeu d'argent.
+
+Tout est parti d'un projet personnel, Crypto Trade Hub, où j'ai codé des bots qui analysent le marché crypto. J'ai aussi un certificat en finance décentralisée (DeFi). Autour de moi, beaucoup de gens de mon âge n'investissent pas : ils ont peur, trouvent ça trop compliqué et ne savent pas par où commencer. Cette veille me prépare à mon futur métier : chef de projet dans une fintech, puis expert crypto dans une banque.
+
+## Comment j'organise ma veille : les taxonomies
+
+Chaque article reçoit **une seule catégorie** et **plusieurs tags**.
+
+- **Les catégories** sont exclusives : ce sont mes cinq sous-domaines. Elles rangent chaque signal dans un seul « chapitre », pour voir d'un coup d'œil quels sujets je couvre bien et lesquels je néglige.
+- **Les tags** sont ouverts : ils relient des articles de catégories différentes. Ils décrivent l'acteur (banque, fintech, régulateur), le pays (Suisse, UE, États-Unis), l'entreprise (UBS, PostFinance…), la technologie (blockchain, IA, stablecoin), l'horizon (maintenant ou plus tard) et le format (article, étude, podcast).
+
+Par exemple, un signal sur la tokenisation chez UBS est dans la catégorie « Crypto en banque », avec les tags ubs, suisse et tokenisation. Le tag « suisse » permet ensuite de retrouver tous les signaux suisses, quelle que soit leur catégorie.
+
+## Comment j'ai fait ce site : le choix de Hugo
+
+Ce site est généré avec **Hugo**, un générateur de site statique (SSG) écrit en Go. Hugo transforme mes articles en Markdown en simples fichiers HTML, CSS et JavaScript. **GitHub Actions** génère le site à chaque modification, et **GitHub Pages** l'héberge gratuitement.
+
+**Frugalité :** un site statique n'a besoin ni de base de données, ni de serveur applicatif. Il consomme peu de ressources, se charge vite et offre peu de failles de sécurité. J'ai choisi le thème **PaperMod** pour la même raison : il n'a aucune dépendance JavaScript à compiler (ni Node.js, ni webpack), et son design sobre met le texte en avant, ce qui convient à un sujet comme la finance, où la clarté inspire confiance.
+
+**Longévité :** mes articles sont de simples fichiers Markdown, lisibles sans aucun outil, et le site généré est du HTML que n'importe quel navigateur pourra afficher dans vingt ans. Tout est versionné avec Git.
+
+**La dette technique que j'accepte :** j'ai fixé la version de Hugo dans la chaîne de publication, et le thème est installé comme sous-module Git. Dans quelques années, il faudra peut-être mettre à jour Hugo ou changer de thème si PaperMod n'est plus maintenu. C'est une dette inévitable, que je documente ici pour la gérer en connaissance de cause.
