@@ -1,18 +1,8 @@
 {{- $meta := slice }}
 {{- if not .Date.IsZero -}}
-    {{- $meta = $meta | append (printf "<span title='%s'>%s</span>" (.Date | time.Format "2006-01-02T15:04:05-07:00") (.Date | time.Format (default ":date_long" site.Params.DateFormat))) }}
+  {{- $meta = $meta | append (printf "<time datetime='%s'>%s</time>" (.Date | time.Format "2006-01-02") (.Date | time.Format (default ":date_long" site.Params.DateFormat))) }}
 {{- end }}
 {{- if (.Param "ShowReadingTime") -}}
-    {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime))) }}
+  {{- $meta = $meta | append (printf "<span>%d min de lecture</span>" .ReadingTime) }}
 {{- end }}
-{{- with .GetTerms "categories" }}
-    {{- $meta = $meta | append (printf "<span>%s</span>" (index . 0).LinkTitle) }}
-{{- end }}
-{{- if not (.Param "hideAuthor") -}}
-    {{- with (partial "author.html" .) }}
-        {{- $meta = $meta | append (printf "<span>%s</span>" .) }}
-    {{- end }}
-{{- end }}
-{{- with $meta }}
-    {{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}
-{{- end -}}
+{{- with $meta }}{{ delimit . "<span class=\"dot\">·</span>" | safeHTML }}{{ end -}}

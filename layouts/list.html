@@ -1,0 +1,28 @@
+{{- define "main" }}
+{{- if not .IsHome }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+{{- end }}
+{{- $pages := union .RegularPages .Sections }}
+{{- if .IsHome }}
+{{- $pages = partialCached "templates/_funcs/main-section-pages.html" . site.Language.Lang }}
+{{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+{{- end }}
+{{- $paginator := .Paginate $pages }}
+{{- if and .IsHome (eq $paginator.PageNumber 1) }}
+{{- partial "home_info.html" . }}
+<h2 class="section-title">Derniers articles</h2>
+{{- end }}
+{{- range $paginator.Pages }}{{ partial "post_card.html" (dict "p" .) }}{{ end }}
+{{- if gt $paginator.TotalPages 1 }}
+<footer class="page-footer">
+  <nav class="pagination">
+    {{- with $paginator.Prev }}<a class="prev" href="{{ .URL | absURL }}">← Page précédente</a>{{ end }}
+    {{- with $paginator.Next }}<a class="next" href="{{ .URL | absURL }}">Page suivante →</a>{{ end }}
+  </nav>
+</footer>
+{{- end }}
+{{- end }}

@@ -1,0 +1,11 @@
+{{- with site.Params.homeInfoParams }}
+<section class="hero">
+  <p class="kicker">Laboratoire de veille technologique · HEIG-VD · COMEM</p>
+  <h1>{{ .Title | markdownify }}</h1>
+  <div class="hero-text">{{ .Content | $.Page.RenderString (dict "display" "block") }}</div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ "posts/" | relLangURL }}">Lire les articles</a>
+    <a class="btn" href="{{ "a-propos/" | relLangURL }}">À propos</a>
+  </div>
+</section>
+{{- end -}}

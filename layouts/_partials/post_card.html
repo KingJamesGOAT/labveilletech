@@ -1,0 +1,12 @@
+{{- $p := .p }}
+<article class="post-entry"{{ if isset . "vals" }} data-vals="{{ .vals }}"{{ end }}{{ if .hidden }} hidden{{ end }}>
+  {{- with $p.GetTerms "categories" }}<p class="kicker">{{ (index . 0).LinkTitle }}</p>{{ end }}
+  <header class="entry-header">
+    <h2>{{ $p.Title }}</h2>
+  </header>
+  <div class="entry-content">
+    <p>{{ $p.Summary | plainify | htmlUnescape }}{{ if $p.Truncated }}...{{ end }}</p>
+  </div>
+  <footer class="entry-footer">{{ partial "post_meta.html" $p }}</footer>
+  <a class="entry-link" aria-label="{{ $p.Title | plainify }}" href="{{ $p.Permalink }}"></a>
+</article>

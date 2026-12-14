@@ -44,18 +44,7 @@
     {{- range $posts }}
     {{- $vals := slice }}
     {{- range .GetTerms $tax }}{{ $vals = $vals | append (.LinkTitle | urlize) }}{{ end }}
-    <article class="post-entry" data-vals="{{ delimit $vals " " }}"{{ if and $pre (not (in $vals $pre)) }} hidden{{ end }}>
-      <header class="entry-header">
-        <h2 class="entry-hint-parent">{{ .Title }}</h2>
-      </header>
-      <div class="entry-content">
-        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
-      </div>
-      <footer class="entry-footer">
-        {{- partial "post_meta.html" . -}}
-      </footer>
-      <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
-    </article>
+    {{- partial "post_card.html" (dict "p" . "vals" (delimit $vals " ") "hidden" (and $pre (not (in $vals $pre)))) }}
     {{- end }}
   </div>
   <p class="filter-empty" hidden>Aucun article pour ce choix.</p>

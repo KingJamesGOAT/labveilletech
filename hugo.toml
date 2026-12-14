@@ -30,7 +30,7 @@ removePathAccents = true
 
   [params.homeInfoParams]
     Title = "Veille technologique"
-    Content = "Ce blog suit les **actifs numériques** (crypto, blockchain, tokenisation) qui entrent dans les banques, et tout ce qui rend **l'investissement simple, sûr et ludique** pour les 18-40 ans. Laboratoire de veille technologique, HEIG-VD, COMEM."
+    Content = "Ce blog suit les **actifs numériques** (crypto, blockchain, tokenisation) qui entrent dans les banques, et tout ce qui rend **l'investissement simple, sûr et ludique** pour les 18-40 ans."
 
   [[params.socialIcons]]
     name = "github"
@@ -52,11 +52,6 @@ removePathAccents = true
     name = "Tags"
     url = "/tags/"
     weight = 30
-  [[menu.main]]
-    identifier = "search"
-    name = "Recherche"
-    url = "/search/"
-    weight = 40
   [[menu.main]]
     identifier = "about"
     name = "À propos"
